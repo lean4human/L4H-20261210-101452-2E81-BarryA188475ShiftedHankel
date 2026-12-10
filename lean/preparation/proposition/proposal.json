@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C_k=\\frac{1}{k+1}\\binom{2k}{k}$ be the $k$-th Catalan number. Set $q(1)=0$, $q(2)=1$ and $q(3)=2$. For every integer $r\\ge 4$, define",
+      "id": "catalan-and-initial-values",
+      "lean_fragment": "noncomputable def BarryA188475Target.q : ℕ → ℚ\n  | 0 => 0\n  | 1 => 0\n  | 2 => 1\n  | n + 3 =>\n      2 * BarryA188475Target.q (n + 2) + 2 * BarryA188475Target.q (n + 1) +\n        ∑ k ∈ range n, (catalan (k + 1) : ℚ) * BarryA188475Target.q (n + 1 - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_k=\\frac{1}{k+1}\\binom{2k}{k}$ be the $k$-th Catalan number. Set $q(1)=0$, $q(2)=1$ and $q(3)=2$. For every integer $r\\ge 4$, define\n\n$$\nq(r)=2q(r-1)+2q(r-2)+\\sum_{k=1}^{r-3} C_k\\,q(r-k-1).\n$$",
+      "id": "recurrence",
+      "lean_fragment": "  | n + 3 =>\n      2 * BarryA188475Target.q (n + 2) + 2 * BarryA188475Target.q (n + 1) +\n        ∑ k ∈ range n, (catalan (k + 1) : ℚ) * BarryA188475Target.q (n + 1 - k)\ntermination_by n => n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q$ be the one-based sequence from OEIS A137398 defined by the recurrence below. Prove that for every nonnegative integer $n$ the Hankel matrix of size $n+1$ satisfies\n\n$$\n\\det\\bigl(q(i+j+2)\\bigr)_{0\\le i,j\\le n}\n=1+2\\sum_{k=0}^{n}k^2\n=\\frac{2n^3+3n^2+n+3}{3}.\n$$",
+      "id": "index-shift-and-domain",
+      "lean_fragment": "noncomputable def BarryA188475Target.hankel (N : ℕ) : Matrix (Fin N) (Fin N) ℚ :=\n  fun i j => BarryA188475Target.q (i.val + j.val + 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (BarryA188475Target.hankel (n + 1)).det = 1 + 2 * ∑ k ∈ range (n + 1), (k : ℚ) ^ 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\det\\bigl(q(i+j+2)\\bigr)_{0\\le i,j\\le n}\n=1+2\\sum_{k=0}^{n}k^2\n=\\frac{2n^3+3n^2+n+3}{3}.",
+      "id": "sum-of-squares",
+      "lean_fragment": "(BarryA188475Target.hankel (n + 1)).det = 1 + 2 * ∑ k ∈ range (n + 1), (k : ℚ) ^ 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\det\\bigl(q(i+j+2)\\bigr)_{0\\le i,j\\le n}\n=1+2\\sum_{k=0}^{n}k^2\n=\\frac{2n^3+3n^2+n+3}{3}.",
+      "id": "cubic",
+      "lean_fragment": "(BarryA188475Target.hankel (n + 1)).det = (2 * (n : ℚ) ^ 3 + 3 * (n : ℚ) ^ 2 + n + 3) / 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9550658c84b1d4d38720602fce4d4db8cc938bca",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement defines the sequence and the shifted rational matrix and gives both the square-sum and the cubic evaluation for every natural index.",
+      "credit": "Paul Barry posed the conjecture in OEIS A188475. TrureTuring contributors proved the full statement in the pinned theorem BarryA188475.result.",
+      "motivation": "The conjecture asks for an explicit determinant formula at every size for the shifted Hankel matrix of a Catalan recurrence.",
+      "statement": "Let $q$ be the one-based sequence from OEIS A137398 defined by the recurrence below. Prove that for every nonnegative integer $n$ the Hankel matrix of size $n+1$ satisfies\n\n$$\n\\det\\bigl(q(i+j+2)\\bigr)_{0\\le i,j\\le n}\n=1+2\\sum_{k=0}^{n}k^2\n=\\frac{2n^3+3n^2+n+3}{3}.\n$$",
+      "title": "Barry’s OEIS A188475 conjecture on shifted Hankel determinants"
+    },
+    "zh": {
+      "contribution": "Lean 定义递推数列及其有理数移位矩阵，对从零开始的全部自然数下标给出平方和与三次式两种表达。",
+      "credit": "Paul Barry 在 OEIS A188475 提出猜想。TrureTuring 贡献者在固定版本的 BarryA188475.result 中证明了完整陈述。",
+      "motivation": "从含 Catalan 数的递推数列出发，求其移位 Hankel 行列式在任意阶数下的精确公式。",
+      "statement": "设 $q$ 为按下述递推定义的 OEIS A137398 数列，下标从 $1$ 开始。证明对每个非负整数 $n$，下列 $n+1$ 阶 Hankel 行列式满足\n\n$$\n\\det\\bigl(q(i+j+2)\\bigr)_{0\\le i,j\\le n}\n=1+2\\sum_{k=0}^{n}k^2\n=\\frac{2n^3+3n^2+n+3}{3}.\n$$",
+      "title": "Barry 的 OEIS A188475 移位 Hankel 行列式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101452-2E81-BarryA188475ShiftedHankel",
+  "review_scope": {
+    "boundary_cases": "The n=0 matrix has determinant q(2)=1. The Lean recurrence at argument three gives q(3)=2 through the empty sum.",
+    "correspondence": {
+      "conclusion": "The determinant for size n+1 equals the A188475 cubic. The frozen statement also spells out the equivalent finite sum of squares.",
+      "correspondence": "Lean uses Fin (n+1) for each index and the defined recurrence at i+j+2 for each entry. Its determinant equals both right-hand expressions.",
+      "definitions": "The linked A137398 recurrence uses Catalan numbers and three positive-index initial values. The historical shift becomes q(i+j+2) in the current indexing.",
+      "hypotheses": "The only index restriction is that n is nonnegative. The input sequence and the finite rational matrix are fixed by the definitions.",
+      "reviewer": "site-review-08wl8i7oweeHkthXXK_5GVyY97523odxHeVRAxyvYFY",
+      "scope": "The audit covers the entire A188475 conjecture, including n=0. The cited TrureTuring theorem covers the same sequence, sizes and both equalities.",
+      "source_statement": "The A188475 COMMENTS field conjectures the shifted A137398 Hankel transform. NAME gives the cubic and OFFSET starts the output at zero."
+    },
+    "dependencies": "The target uses Mathlib finite sums, Catalan numbers and matrix determinants over ℚ. The optional proof citation is pinned separately.",
+    "domains": "Sequence and matrix indices are natural numbers. The determinant and its right-hand expressions are compared over the rationals.",
+    "nonvacuity": "The recurrence defines the sequence at all positive indices. The matrix has size at least one for each natural n.",
+    "preparer": "site-publication-9550658c84b1d4d38720602fce4d4db8cc938bca",
+    "reviewer": "site-review-08wl8i7oweeHkthXXK_5GVyY97523odxHeVRAxyvYFY",
+    "source_sha256": "72478cb0bc818577bddfbef62e970c4507325a9110d767e601b5431370d1d62a",
+    "target_digest": "c135e615f59989cbe537300198700421826e42714d2621f17a2c09c95177a8e4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "A188475, revision 2, COMMENTS (“Hankel transform of A137398(n+1) (conjecture).”). See NAME for the cubic and OFFSET for the starting index 0.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry posed the shifted Hankel conjecture in OEIS A188475. The fixed TrureTuring theorem BarryA188475.result proves both equalities for exactly the recurrence-defined matrix and every natural n.",
+    "revision": "9550658c84b1d4d38720602fce4d4db8cc938bca",
+    "sha256": "72478cb0bc818577bddfbef62e970c4507325a9110d767e601b5431370d1d62a"
+  },
+  "source_digest": "72478cb0bc818577bddfbef62e970c4507325a9110d767e601b5431370d1d62a",
+  "sources": {
+    "README.md": {
+      "sha256": "72478cb0bc818577bddfbef62e970c4507325a9110d767e601b5431370d1d62a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\nnoncomputable def BarryA188475Target.q : ℕ → ℚ\n  | 0 => 0\n  | 1 => 0\n  | 2 => 1\n  | n + 3 =>\n      2 * BarryA188475Target.q (n + 2) + 2 * BarryA188475Target.q (n + 1) +\n        ∑ k ∈ range n, (catalan (k + 1) : ℚ) * BarryA188475Target.q (n + 1 - k)\ntermination_by n => n\ndecreasing_by all_goals omega\n\nnoncomputable def BarryA188475Target.hankel (N : ℕ) : Matrix (Fin N) (Fin N) ℚ :=\n  fun i j => BarryA188475Target.q (i.val + j.val + 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (BarryA188475Target.hankel (n + 1)).det = 1 + 2 * ∑ k ∈ range (n + 1), (k : ℚ) ^ 2 ∧\n    (BarryA188475Target.hankel (n + 1)).det = (2 * (n : ℚ) ^ 3 + 3 * (n : ℚ) ^ 2 + n + 3) / 3\n",
+    "state": "preparing",
+    "target_digest": "c135e615f59989cbe537300198700421826e42714d2621f17a2c09c95177a8e4"
+  },
+  "target_id": "proposition"
+}

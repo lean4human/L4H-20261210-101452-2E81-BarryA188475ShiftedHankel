@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index 3 the Lean branch uses range 0, so twice q(2) plus twice q(1) gives 2. The auxiliary q(0) is never a matrix entry.",
+      "clause": "catalan-and-initial-values",
+      "conclusion": "The fixed Catalan sequence and initial values specify the coefficients used to construct the rational Hankel matrix.",
+      "definitions": "Mathlib catalan gives the binomial Catalan numbers. Lean q fixes the first two values and computes the third with its empty-sum branch.",
+      "dependencies": "The target uses the natural Catalan numbers from Mathlib and casts them to the rational coefficient field.",
+      "hypotheses": "The initial values and Catalan numbers are definitions, and the universal determinant equality assumes no extra predicate.",
+      "nonvacuity": "The explicit initial values and recursion on smaller natural arguments determine every positive-index term.",
+      "quantifiers": "The sequence starts at positive indices, and the Catalan number is specified at each natural index used in the recurrence.",
+      "scope_and_credit": "The fixed source dossier records the linked A137398 definitions. Barry is credited for posing the A188475 Hankel identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r=4 the sum has one term C₁q(2). The Lean r=3 branch has an empty sum and recovers the listed third initial value.",
+      "clause": "recurrence",
+      "conclusion": "The two leading terms each have coefficient two, and each Catalan-weighted tail term occurs once at its specified index.",
+      "definitions": "Set r=m+3 in the Lean branch and set the displayed summation index to the Lean range index k plus one. The resulting tail is catalan(k+1) times q(m+1−k).",
+      "dependencies": "The recurrence uses Mathlib Catalan numbers, rational arithmetic and finite sums. Its termination uses the ordering of natural indices.",
+      "hypotheses": "Every recursive argument is smaller than r, and the range bound makes the tail index positive, so natural subtraction gives the intended index.",
+      "nonvacuity": "The finite recursion determines the sequence from the initial terms and supplies each entry at every claimed size.",
+      "quantifiers": "The recurrence covers every integer r at least 4, with its finite sum over 1 through r−3 inclusive.",
+      "scope_and_credit": "The Lean recurrence transcribes the A137398 definition recorded in the dossier. The upstream proof’s private moment sequence adds no condition to the source claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the matrix has one entry q(2)=1. The smallest sequence index used anywhere is two.",
+      "clause": "index-shift-and-domain",
+      "conclusion": "The determinant uses the matrix of size n+1 whose row and column indices both range from zero through n.",
+      "definitions": "For the historical zero-based sequence a, the shift supplies a(i+j+1). The dossier’s change to q(r)=a(r−1) yields q(i+j+2).",
+      "dependencies": "The target uses the Mathlib matrix determinant over ℚ. The entry indices are the natural values of the two finite indices.",
+      "hypotheses": "Each matrix is defined over the rationals using the fixed recurrence. There is no nonsingularity or moment hypothesis.",
+      "nonvacuity": "Every Fin (n+1) contains index zero and the recurrence defines the entry at each pair of valid indices.",
+      "quantifiers": "The A188475 offset is zero. Lean quantifies over all natural n and indexes rows and columns independently by Fin (n+1).",
+      "scope_and_credit": "The conjecture and output offset come from Barry’s A188475 entry, and the recorded A137398 offset change supplies the one-based transcription.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the sum is the single zero square and the right side is one, the determinant of the first matrix.",
+      "clause": "sum-of-squares",
+      "conclusion": "The first conjunct sets the determinant equal to one plus twice the finite sum of squares.",
+      "definitions": "Lean range (n+1) has the inclusive displayed bounds zero through n, and each k is cast to ℚ before squaring.",
+      "dependencies": "The expression uses finite range and rational arithmetic. The finite square-sum formula gives the same value as the cubic.",
+      "hypotheses": "The equality concerns the recurrence-defined matrix. It has no hypothesis about invertibility or positivity of n.",
+      "nonvacuity": "Both sides are defined for each natural n because the rational matrix is finite and the sum has finitely many terms.",
+      "quantifiers": "The result applies to every natural n and the finite square sum includes every index from zero through n.",
+      "scope_and_credit": "This is an equivalent expression for Barry’s cubic value. The TrureTuring result explicitly includes the square-sum evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the numerator is three and the fraction is one, agreeing with both the matrix and the first OEIS value.",
+      "clause": "cubic",
+      "conclusion": "The second conjunct evaluates the same shifted determinant by the cubic in the A188475 NAME field in the positive proof direction.",
+      "definitions": "The rational coercion and final division by three in Lean represent the fraction with whole numerator 2n³+3n²+n+3.",
+      "dependencies": "Mathlib rational arithmetic evaluates the cubic. Expanding the finite square-sum formula gives the same closed form.",
+      "hypotheses": "Division is in ℚ by the fixed nonzero number three. No hypothesis of integrality or divisibility is assumed.",
+      "nonvacuity": "The equality compares two explicitly defined rational expressions at each size, starting at the one-by-one matrix.",
+      "quantifiers": "The cubic equality applies for every n in ℕ, including the zero index specified by the OEIS offset.",
+      "scope_and_credit": "The cubic is in the NAME field of Barry’s entry. Credit for proving the entire conjunction belongs to the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8c447d639bf331c1229b14ee795dca8a82299a6c39e52e99d2d3fd4d1f497050",
+  "repository": "lean4human/L4H-20261210-101452-2E81-BarryA188475ShiftedHankel",
+  "reviewer_operation": "site-review-08wl8i7oweeHkthXXK_5GVyY97523odxHeVRAxyvYFY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole conjectural sentence in archived A188475 specifies the shifted A137398 Hankel transform. NAME gives the cubic and OFFSET includes zero. The frozen definitions give the source dossier’s A137398 Catalan recurrence and initial values. Converting the historical indexing yields the +2 entry shift and an (n+1)-square matrix. Lean asserts equality of its determinant to both the cubic and its equivalent square-sum form for every natural n. The other source fields record sequence data, formulas, implementations and cross-references without posing a separate problem.",
+  "source_digest": "72478cb0bc818577bddfbef62e970c4507325a9110d767e601b5431370d1d62a",
+  "target_id": "proposition"
+}
