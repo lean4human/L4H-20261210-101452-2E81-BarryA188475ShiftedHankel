@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101452-2E81-BarryA188475ShiftedHankel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $q$ be the one-based sequence from OEIS A137398 defined by the recurrence below. Prove that for every nonnegative integer $n$ the Hankel matrix of size $n+1$ satisfies\n\n$$\n\\det\\bigl(q(i+j+2)\\bigr)_{0\\le i,j\\le n}\n=1+2\\sum_{k=0}^{n}k^2\n=\\frac{2n^3+3n^2+n+3}{3}.\n$$",
+          "title": "Barry’s OEIS A188475 conjecture on shifted Hankel determinants",
+          "value": "The identity gives a cubic closed form for the shifted Hankel determinant at every matrix size $n+1$."
+        },
+        "zh": {
+          "statement": "设 $q$ 为按下述递推定义的 OEIS A137398 数列，下标从 $1$ 开始。证明对每个非负整数 $n$，下列 $n+1$ 阶 Hankel 行列式满足\n\n$$\n\\det\\bigl(q(i+j+2)\\bigr)_{0\\le i,j\\le n}\n=1+2\\sum_{k=0}^{n}k^2\n=\\frac{2n^3+3n^2+n+3}{3}.\n$$",
+          "title": "Barry 的 OEIS A188475 移位 Hankel 行列式猜想",
+          "value": "该恒等式给出了每个 $n+1$ 阶移位 Hankel 行列式的三次闭式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "A188475, revision 2, COMMENTS (“Hankel transform of A137398(n+1) (conjecture).”). See NAME for the cubic and OFFSET for the starting index 0.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry posed the shifted Hankel conjecture in OEIS A188475. The fixed TrureTuring theorem BarryA188475.result proves both equalities for exactly the recurrence-defined matrix and every natural n.",
+        "revision": "9550658c84b1d4d38720602fce4d4db8cc938bca",
+        "sha256": "72478cb0bc818577bddfbef62e970c4507325a9110d767e601b5431370d1d62a"
+      },
+      "state": "preparing",
+      "target_digest": "c135e615f59989cbe537300198700421826e42714d2621f17a2c09c95177a8e4"
+    }
+  }
 }
