@@ -24,6 +24,30 @@
           "value": "该恒等式给出了每个 $n+1$ 阶移位 Hankel 行列式的三次闭式。"
         }
       },
+      "review": {
+        "boundary_cases": "The n=0 matrix has determinant q(2)=1. The Lean recurrence at argument three gives q(3)=2 through the empty sum.",
+        "correspondence": {
+          "conclusion": "The determinant for size n+1 equals the A188475 cubic. The frozen statement also spells out the equivalent finite sum of squares.",
+          "correspondence": "Lean uses Fin (n+1) for each index and the defined recurrence at i+j+2 for each entry. Its determinant equals both right-hand expressions.",
+          "definitions": "The linked A137398 recurrence uses Catalan numbers and three positive-index initial values. The historical shift becomes q(i+j+2) in the current indexing.",
+          "hypotheses": "The only index restriction is that n is nonnegative. The input sequence and the finite rational matrix are fixed by the definitions.",
+          "reviewer": "site-review-08wl8i7oweeHkthXXK_5GVyY97523odxHeVRAxyvYFY",
+          "scope": "The audit covers the entire A188475 conjecture, including n=0. The cited TrureTuring theorem covers the same sequence, sizes and both equalities.",
+          "source_statement": "The A188475 COMMENTS field conjectures the shifted A137398 Hankel transform. NAME gives the cubic and OFFSET starts the output at zero."
+        },
+        "dependencies": "The target uses Mathlib finite sums, Catalan numbers and matrix determinants over ℚ. The optional proof citation is pinned separately.",
+        "domains": "Sequence and matrix indices are natural numbers. The determinant and its right-hand expressions are compared over the rationals.",
+        "evidence": {
+          "audit_sha256": "91af2a22cfcd27dd2936a253809434df6241a74430bcd1f5927aa169ec07931a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8c447d639bf331c1229b14ee795dca8a82299a6c39e52e99d2d3fd4d1f497050"
+        },
+        "nonvacuity": "The recurrence defines the sequence at all positive indices. The matrix has size at least one for each natural n.",
+        "preparer": "site-publication-9550658c84b1d4d38720602fce4d4db8cc938bca",
+        "reviewer": "site-review-08wl8i7oweeHkthXXK_5GVyY97523odxHeVRAxyvYFY",
+        "source_sha256": "72478cb0bc818577bddfbef62e970c4507325a9110d767e601b5431370d1d62a",
+        "target_digest": "c135e615f59989cbe537300198700421826e42714d2621f17a2c09c95177a8e4"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "9550658c84b1d4d38720602fce4d4db8cc938bca",
         "sha256": "72478cb0bc818577bddfbef62e970c4507325a9110d767e601b5431370d1d62a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c135e615f59989cbe537300198700421826e42714d2621f17a2c09c95177a8e4"
     }
   }
